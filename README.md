@@ -50,6 +50,18 @@ preview. To restart only the preview after setup has completed:
 ./run-kiosk.sh
 ```
 
+To copy the built container and VM images to a USB disk and restore them on
+another machine:
+
+```bash
+# on the source machine
+./backup-kiosk.sh /media/usb/booth-backup
+
+# after cloning the repo on the target machine
+./restore-kiosk.sh /media/usb/booth-backup
+./run-kiosk.sh
+```
+
 ## Architecture
 
 ![architecture](./architecture.svg)
