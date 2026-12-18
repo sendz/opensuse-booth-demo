@@ -44,7 +44,11 @@ session:
 
 It prepares the local virtualenv, builds the container, ensures the four kiosk
 images are available under `build/images/`, and starts the nested two-output
-preview.
+preview. To restart only the preview after setup has completed:
+
+```bash
+./run-kiosk.sh
+```
 
 ## Architecture
 

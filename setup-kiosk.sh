@@ -44,17 +44,6 @@ die() {
     exit 1
 }
 
-find_wayland_socket() {
-    local socket="${WAYLAND_DISPLAY:-}"
-    [[ -n "$socket" ]] || return 1
-    if [[ "$socket" != /* ]]; then
-        [[ -n "${XDG_RUNTIME_DIR:-}" ]] || return 1
-        socket="$XDG_RUNTIME_DIR/$socket"
-    fi
-    [[ -S "$socket" ]] || return 1
-    printf '%s\n' "$socket"
-}
-
 require_cmd() {
     command -v "$1" >/dev/null 2>&1 || die "Missing required command '$1'. $2"
 }
@@ -199,59 +188,7 @@ if (( SETUP_ONLY )); then
     exit 0
 fi
 
-# 4. Nested Wayland preview
-WAYLAND_SOCKET=$(find_wayland_socket) || \
-    die "WAYLAND_DISPLAY is not set to a valid Wayland socket; run this from a Wayland desktop session."
-log "Using host Wayland display: $WAYLAND_SOCKET"
-
-if [[ "${XDG_CURRENT_DESKTOP:-}" == *GNOME* ]] && command -v gsettings >/dev/null 2>&1; then
-    current=$(gsettings get org.gnome.desktop.wm.keybindings toggle-fullscreen 2>/dev/null || true)
-    if [[ "$current" == "@as []" || -z "$current" ]]; then
-        log "Configuring GNOME fullscreen shortcut Super+F..."
-        gsettings set org.gnome.desktop.wm.keybindings toggle-fullscreen "['<Super>f']" || true
-    fi
-fi
-
-if [[ -n "$(podman ps -a -q --filter 'name=^booth-preview$')" ]]; then
-    log "Removing existing booth-preview container..."
-    podman rm -f booth-preview >/dev/null 2>&1 || true
-fi
-
-log "Starting nested kiosk preview..."
-BOOTH_IMAGE="$IMAGE" "$ROOT/scripts/preview-nested.sh" --no-build "$IMAGES_DIR" &
-PREVIEW_PID=$!
-
-cleanup() {
-    trap - EXIT INT TERM
-    kill "$PREVIEW_PID" >/dev/null 2>&1 || true
-    podman stop -t 2 booth-preview >/dev/null 2>&1 || true
-    wait "$PREVIEW_PID" >/dev/null 2>&1 || true
-}
-trap cleanup EXIT INT TERM
-
-SWAYSOCK_IN="/tmp/booth-runtime/sway-ipc.sock"
-for _ in $(seq 1 60); do
-    if ! kill -0 "$PREVIEW_PID" >/dev/null 2>&1; then
-        set +e
-        wait "$PREVIEW_PID"
-        rc=$?
-        set -e
-        exit "$rc"
-    fi
-    if podman exec -e "SWAYSOCK=$SWAYSOCK_IN" booth-preview \
-        swaymsg -t get_outputs -r >/dev/null 2>&1; then
-        podman exec -e "SWAYSOCK=$SWAYSOCK_IN" booth-preview \
-            swaymsg 'output WL-1 mode 1920x1080' >/dev/null 2>&1 || true
-        podman exec -e "SWAYSOCK=$SWAYSOCK_IN" booth-preview \
-            swaymsg 'output WL-2 mode 1920x1080' >/dev/null 2>&1 || true
-        break
-    fi
-    sleep 0.5
-done
-
-log "Kiosk running. Press Super+F (Windows key + F) on a Sway window for fullscreen; Ctrl+C to stop."
-set +e
-wait "$PREVIEW_PID"
-rc=$?
-set -e
-exit "$rc"
+# 4. Start the nested Wayland preview
+export BOOTH_IMAGE="$IMAGE"
+export BOOTH_IMAGES_DIR="$IMAGES_DIR"
+exec "$ROOT/run-kiosk.sh"

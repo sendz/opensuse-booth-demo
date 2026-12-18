@@ -102,9 +102,10 @@ Favor real integration and whole-system tests with lightweight fixtures over moc
    stays pinned on output 1, the VM window stays on output 2, and VM exit
    (e.g. guest shutdown) returns output 2 to `teaser`
 4. **Local Wayland desktop preview & manual booth acceptance checklist:**
-   `setup-kiosk.sh` prepares the virtualenv/container, ensures the four bundled
-   kiosk images exist in `build/images/` (pulling from GHCR or building missing
-   ones with KIWI), sets nested outputs to 1920×1080, and runs
-   `scripts/preview-nested.sh`; physical hardware verification covers the
-   2-keyboard VT split, blocked QEMU hotkeys on the audience keyboard, 4-corner
-   touch mapping, the interactive prompt, and a TV power-cycle restart
+   `setup-kiosk.sh` prepares the virtualenv/container and ensures the four
+   bundled kiosk images exist in `build/images/` (pulling from GHCR or building
+   missing ones with KIWI); `run-kiosk.sh` starts the already-prepared nested
+   preview via `scripts/preview-nested.sh` with outputs set to 1920×1080;
+   physical hardware verification covers the 2-keyboard VT split, blocked QEMU
+   hotkeys on the audience keyboard, 4-corner touch mapping, the interactive
+   prompt, and a TV power-cycle restart
