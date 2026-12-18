@@ -29,9 +29,10 @@ you need:
 
 The demo has been tested on openSUSE MicroOS, but it should work on pretty much
 any distribution. All that you need is `seatd` and `podman`, run the setup
-script from [deploy](./deploy/setup.sh) which will setup the `booth.service` for
-you and you're set.
-
+script from [deploy](./deploy/setup-host.sh) which will setup the `booth.service`
+for you and you're set. By default it pulls the bundled kiosk lineup
+(Tumbleweed GNOME, Leap KDE Plasma, Leap XFCE, and Leap Micro Server), and the
+kiosk can be customized through `/etc/booth/distros.toml`.
 
 ## Architecture
 

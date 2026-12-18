@@ -25,10 +25,12 @@ jobs:
           - tumbleweed-xfce
           - leap-gnome
           - leap-kde
+          - leap-xfce
           - slowroll-gnome
           - slowroll-kde
           - kalpa
           - microos
+          - leap-micro
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

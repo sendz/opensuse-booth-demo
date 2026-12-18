@@ -27,72 +27,11 @@ icon = "icons/tumbleweed.svg"
     "Automated snapshots with Snapper and Btrfs"
   ]
 
-  [[distro.flavor]]
-  id = "tumbleweed-kde"
-  name = "KDE Plasma"
-  image = "/var/lib/booth/images/tumbleweed-kde.qcow2"
-  screenshot = "screenshots/tumbleweed-kde.png"
-  bullets = [
-    "Always up to date with the latest kernel and packages",
-    "Feature-rich, customizable KDE Plasma 6 desktop",
-    "Automated snapshots with Snapper and Btrfs"
-  ]
-
-  [[distro.flavor]]
-  id = "tumbleweed-xfce"
-  name = "XFCE"
-  image = "/var/lib/booth/images/tumbleweed-xfce.qcow2"
-  screenshot = "screenshots/tumbleweed-xfce.png"
-  bullets = [
-    "Always up to date with the latest kernel and packages",
-    "Fast, lightweight traditional desktop",
-    "Automated snapshots with Snapper and Btrfs"
-  ]
-
-[[distro]]
-id = "slowroll"
-name = "Slowroll"
-subtitle = "A slower-moving Tumbleweed with monthly updates and continuously shipped security fixes"
-icon = "icons/slowroll.svg"
-
-  [[distro.flavor]]
-  id = "slowroll-gnome"
-  name = "GNOME"
-  image = "/var/lib/booth/images/slowroll-gnome.qcow2"
-  screenshot = "screenshots/slowroll-gnome.png"
-  bullets = [
-    "Monthly version bumps instead of daily updates",
-    "Timely security updates and bug fixes",
-    "Modern, distraction-free GNOME desktop"
-  ]
-
-  [[distro.flavor]]
-  id = "slowroll-kde"
-  name = "KDE Plasma"
-  image = "/var/lib/booth/images/slowroll-kde.qcow2"
-  screenshot = "screenshots/slowroll-kde.png"
-  bullets = [
-    "Monthly version bumps instead of daily updates",
-    "Timely security updates and bug fixes",
-    "Feature-rich, customizable KDE Plasma 6 desktop"
-  ]
-
 [[distro]]
 id = "leap"
 name = "Leap 16.0"
 subtitle = "The stable distribution for the ordinary user: based on SLES for rock-solid reliability"
 icon = "icons/leap.svg"
-
-  [[distro.flavor]]
-  id = "leap-gnome"
-  name = "GNOME"
-  image = "/var/lib/booth/images/leap-gnome.qcow2"
-  screenshot = "screenshots/leap-gnome.png"
-  bullets = [
-    "Predictable release cycles built on an enterprise basis",
-    "Polished GNOME desktop ready for daily work",
-    "Long-term reliability for workstations and servers",
-  ]
 
   [[distro.flavor]]
   id = "leap-kde"
@@ -102,39 +41,33 @@ icon = "icons/leap.svg"
   bullets = [
     "Predictable release cycle built on an enterprise basis",
     "Elegant KDE Plasma 6 desktop environment",
-    "Long-term reliability for workstations and servers",
+    "Long-term reliability for workstations and servers"
+  ]
+
+  [[distro.flavor]]
+  id = "leap-xfce"
+  name = "XFCE"
+  image = "/var/lib/booth/images/leap-xfce.qcow2"
+  screenshot = "screenshots/leap-xfce.png"
+  bullets = [
+    "Predictable release cycle built on an enterprise basis",
+    "Fast, lightweight traditional XFCE desktop",
+    "Long-term reliability for workstations and servers"
   ]
 
 [[distro]]
-id = "kalpa"
-name = "Kalpa"
-subtitle = "An immutable, transactional KDE Plasma desktop built on openSUSE MicroOS"
-icon = "icons/kalpa.svg"
+id = "leap-micro"
+name = "Leap Micro 6.2"
+subtitle = "A lightweight, immutable container host for servers and edge deployments"
+icon = "icons/leap-micro.svg"
 
   [[distro.flavor]]
-  id = "kalpa"
-  name = "KDE Plasma"
-  image = "/var/lib/booth/images/kalpa.qcow2"
-  screenshot = "screenshots/kalpa.png"
+  id = "leap-micro"
+  name = "Server"
+  image = "/var/lib/booth/images/leap-micro.qcow2"
+  screenshot = "screenshots/leap-micro.png"
   bullets = [
-    "Read-only root filesystem with atomic updates",
-    "Flatpak-first application ecosystem",
-    "Automatic snapshots and self-healing rollbacks",
-  ]
-
-[[distro]]
-id = "microos"
-name = "MicroOS"
-subtitle = "A small, scalable and resilient OS designed for container hosts and edge devices"
-icon = "icons/microos.svg"
-
-  [[distro.flavor]]
-  id = "microos"
-  name = "CLI"
-  image = "/var/lib/booth/images/microos.qcow2"
-  screenshot = "screenshots/microos.png"
-  bullets = [
-    "Read-only root with unattended transactional updates",
-    "Built-in Podman for container workloads",
-    "Health-checker rollbacks on boot if problems appear",
+    "Lightweight, production-ready immutable server and container host",
+    "Atomic updates with automatic rollback via Snapper and Btrfs",
+    "Built on SLE Micro with long-term enterprise maintenance"
   ]

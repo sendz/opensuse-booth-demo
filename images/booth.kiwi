@@ -12,6 +12,7 @@
         <profile name="Slowroll" description="openSUSE Slowroll base" arch="x86_64"/>
         <profile name="Leap" description="openSUSE Leap 16.0 base" arch="x86_64"/>
         <profile name="MicroOSBase" description="openSUSE MicroOS transactional RO base" arch="x86_64"/>
+        <profile name="LeapMicroBase" description="openSUSE Leap Micro 6.2 transactional RO base" arch="x86_64"/>
 
         <!-- UI / role profiles (packages only; no <preferences>/<type>) -->
         <profile name="GNOME" description="GNOME desktop" arch="x86_64"/>
@@ -19,8 +20,9 @@
         <profile name="XFCE" description="XFCE desktop" arch="x86_64"/>
         <profile name="KalpaUI" description="Kalpa KDE desktop" arch="x86_64"/>
         <profile name="MicroOSCLI" description="MicroOS TTY-only host" arch="x86_64"/>
+        <profile name="LeapMicroCLI" description="Leap Micro TTY-only server" arch="x86_64"/>
 
-        <!-- 9 concrete buildable booth flavors -->
+        <!-- 11 concrete buildable booth flavors -->
         <profile name="tumbleweed-gnome" description="openSUSE Tumbleweed GNOME" arch="x86_64">
             <requires profile="Tumbleweed"/>
             <requires profile="GNOME"/>
@@ -41,6 +43,10 @@
             <requires profile="Leap"/>
             <requires profile="KDE"/>
         </profile>
+        <profile name="leap-xfce" description="openSUSE Leap 16.0 XFCE" arch="x86_64">
+            <requires profile="Leap"/>
+            <requires profile="XFCE"/>
+        </profile>
         <profile name="slowroll-gnome" description="openSUSE Slowroll GNOME" arch="x86_64">
             <requires profile="Slowroll"/>
             <requires profile="GNOME"/>
@@ -56,6 +62,10 @@
         <profile name="microos" description="openSUSE MicroOS (TTY)" arch="x86_64">
             <requires profile="MicroOSBase"/>
             <requires profile="MicroOSCLI"/>
+        </profile>
+        <profile name="leap-micro" description="openSUSE Leap Micro 6.2 Server (TTY)" arch="x86_64">
+            <requires profile="LeapMicroBase"/>
+            <requires profile="LeapMicroCLI"/>
         </profile>
     </profiles>
 
@@ -99,8 +109,8 @@
         </type>
     </preferences>
 
-    <!-- Transactional read-only Btrfs disk layout (Kalpa, MicroOS) -->
-    <preferences profiles="MicroOSBase">
+    <!-- Transactional read-only Btrfs disk layout (Kalpa, MicroOS, Leap Micro) -->
+    <preferences profiles="MicroOSBase,LeapMicroBase">
         <version>1.0.0</version>
         <packagemanager>zypper</packagemanager>
         <bootloader-theme>openSUSE</bootloader-theme>
@@ -162,6 +172,10 @@
         <source path="https://download.opensuse.org/distribution/leap/16.0/repo/oss/"/>
     </repository>
 
+    <repository type="rpm-md" profiles="LeapMicroBase" alias="leap-micro-6.2-oss">
+        <source path="https://download.opensuse.org/distribution/leap-micro/6.2/product/repo/openSUSE-Leap-Micro-6.2-x86_64/"/>
+    </repository>
+
     <!-- Bootstrap packages -->
     <packages type="bootstrap">
         <package name="filesystem"/>
@@ -181,6 +195,9 @@
     <packages type="bootstrap" profiles="MicroOSCLI">
         <package name="MicroOS-release"/>
         <package name="MicroOS-release-appliance"/>
+    </packages>
+    <packages type="bootstrap" profiles="LeapMicroBase">
+        <package name="Leap-Micro-release"/>
     </packages>
 
     <!-- Common packages for mutable desktop distros (Tumbleweed, Slowroll, Leap 16.0) -->
@@ -330,6 +347,59 @@
         <package name="grub2-branding-openSUSE"/>
         <package name="distribution-logos-openSUSE-MicroOS"/>
         <!-- only ignore on MicroOS, Kalpa patterns require kernel-firmware-all -->
+        <ignore name="kernel-firmware-all"/>
+    </packages>
+
+    <!-- Transactional RO base packages (Leap Micro) -->
+    <packages type="image" patternType="plusRecommended" profiles="LeapMicroBase">
+        <package name="kernel-default"/>
+        <package name="dracut"/>
+        <package name="dracut-transactional-update"/>
+        <package name="transactional-update"/>
+        <package name="transactional-update-zypp-config"/>
+        <package name="patterns-base-base"/>
+        <package name="patterns-base-bootloader"/>
+        <package name="patterns-base-selinux"/>
+        <package name="patterns-base-transactional"/>
+        <package name="grub2"/>
+        <package name="grub2-x86_64-efi"/>
+        <package name="grub2-snapper-plugin"/>
+        <package name="shim"/>
+        <package name="btrfsprogs"/>
+        <package name="snapper"/>
+        <package name="dosfstools"/>
+        <package name="NetworkManager"/>
+        <package name="NetworkManager-branding-openSUSE"/>
+        <package name="chrony"/>
+        <package name="sudo"/>
+        <package name="polkit"/>
+        <package name="openSUSE-build-key"/>
+        <package name="openSUSE-repos-LeapMicro"/>
+        <package name="glibc-locale"/>
+        <package name="kbd"/>
+        <package name="xkeyboard-config"/>
+        <package name="vim-small"/>
+        <package name="less"/>
+        <package name="selinux-policy-targeted"/>
+        <package name="selinux-tools"/>
+        <package name="selinux-autorelabel"/>
+        <package name="health-checker"/>
+        <package name="health-checker-plugins-MicroOS"/>
+
+        <ignore name="jeos-firstboot"/>
+        <ignore name="dracut-kiwi-oem-repart"/>
+        <ignore name="dracut-kiwi-oem-dump"/>
+        <ignore name="cloud-init"/>
+        <ignore name="wicked"/>
+        <ignore name="plymouth"/>
+        <ignore name="plymouth-dracut"/>
+    </packages>
+
+    <packages type="image" patternType="plusRecommended" profiles="LeapMicroCLI">
+        <package name="patterns-container-runtime_podman"/>
+        <package name="systemd-presets-branding-ALP-transactional"/>
+        <package name="grub2-branding-openSUSE"/>
+        <package name="distribution-logos-openSUSE-LeapMicro"/>
         <ignore name="kernel-firmware-all"/>
     </packages>
 

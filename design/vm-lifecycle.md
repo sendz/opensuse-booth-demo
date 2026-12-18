@@ -62,9 +62,9 @@ Backend VM state is a single `active_flavor_id: str | None` plus the active
 
 ## Guest Images (`images/`)
 
-All 9 guest flavors are built from one composable KIWI 11 description
+All 11 guest flavors are built from one composable KIWI 11 description
 (`images/booth.kiwi`, `images/config.sh`, `images/disk.sh`, `images/root/`)
-using `kiwi-ng system boxbuild` locally and in a 9-job GitHub Actions matrix:
+using `kiwi-ng system boxbuild` locally and in an 11-job GitHub Actions matrix:
 
 | Flavor | Base OS | Desktop / Target | Root FS |
 | --- | --- | --- | --- |
@@ -73,10 +73,12 @@ using `kiwi-ng system boxbuild` locally and in a 9-job GitHub Actions matrix:
 | `tumbleweed-xfce` | Tumbleweed | XFCE (LightDM) | Mutable Btrfs |
 | `leap-gnome` | Leap 16.0 | GNOME (GDM) | Mutable Btrfs |
 | `leap-kde` | Leap 16.0 | KDE Plasma (SDDM) | Mutable Btrfs |
+| `leap-xfce` | Leap 16.0 | XFCE (LightDM) | Mutable Btrfs |
 | `slowroll-gnome` | Slowroll | GNOME (GDM) | Mutable Btrfs |
 | `slowroll-kde` | Slowroll | KDE Plasma (SDDM) | Mutable Btrfs |
 | `kalpa` | Kalpa (MicroOS base) | KDE Plasma (SDDM) + pre-installed Flatpaks | Transactional RO Btrfs |
 | `microos` | MicroOS | TTY1 (`multi-user.target`) | Transactional RO Btrfs |
+| `leap-micro` | Leap Micro 6.2 | TTY1 (`multi-user.target`) | Transactional RO Btrfs |
 
 Every profile produces a fixed-size 20 GiB sparse UEFI GPT `.qcow2` disk
 (`image="oem"` with `<oem-resize>false</oem-resize>`, so no first-boot OEM

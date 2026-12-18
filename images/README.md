@@ -1,23 +1,25 @@
 # Booth Guest Images
 
-Single KIWI 11 description (`booth.kiwi`) producing all 9 booth flavors via
+Single KIWI 11 description (`booth.kiwi`) producing all 11 booth flavors via
 `kiwi-ng system boxbuild`, followed by an automated two-pass headless QEMU
 finalization and booth-mode smoke test (`booth-finalize` from `booth.finalize`).
 
 ## Flavors
 
 `tumbleweed-gnome`, `tumbleweed-kde`, `tumbleweed-xfce`, `leap-gnome`,
-`leap-kde`, `slowroll-gnome`, `slowroll-kde`, `kalpa`, `microos`.
+`leap-kde`, `leap-xfce`, `slowroll-gnome`, `slowroll-kde`, `kalpa`, `microos`,
+`leap-micro`.
 
 ## Local Usage
 
 ```bash
 pip install --no-deps -e .
 python3 ./images/build.py --flavor microos
+python3 ./images/build.py --flavor leap-micro
 python3 ./images/build.py --flavor tumbleweed-gnome
 python3 ./images/build.py --flavor kalpa
 
-# Build all 9 flavors
+# Build all 11 flavors
 python3 ./images/build.py --all
 
 # Re-run finalization + smoke test on an existing raw KIWI image without rebuilding

@@ -11,15 +11,18 @@
    curl -fsSL https://raw.githubusercontent.com/dcermak/opensuse-booth-demo/main/deploy/setup-host.sh | bash
    systemctl start booth.service
    ```
-   To refresh images later, pass `--images-only` to the setup script (e.g.
+   By default the script pulls the four bundled kiosk images (Tumbleweed GNOME,
+   Leap KDE Plasma, Leap XFCE, Leap Micro Server); pass `--flavor NAME` to pull
+   other published flavors instead. To refresh images later, pass
+   `--images-only` to the setup script (e.g.
    `curl -fsSL https://raw.githubusercontent.com/dcermak/opensuse-booth-demo/main/deploy/setup-host.sh | bash -s -- --images-only`),
    or run `podman auto-update` for the container.
 
 3. **Optional config override:** Default `distros.toml`, `teaser.png`, icons,
-   and screenshots are bundled into the container. To customize (e.g., show only a
-   subset of flavors or change `[guest]` locale/keymap or `[vm]` settings),
-   place your `distros.toml` (and any custom assets referenced by it) under
-   `/etc/booth/` and restart `booth.service`
+   and screenshots are bundled into the container. To customize the kiosk
+   lineup or change `[guest]` locale/keymap or `[vm]` settings, place your
+   `distros.toml` (and any custom assets referenced by it) under `/etc/booth/`
+   and restart `booth.service`
 
 4. On the TV/big screen, disable auto power-off, no-signal standby, and
    HDMI-CEC, and keep a fixed HDMI input.

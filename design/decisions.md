@@ -131,7 +131,7 @@ records why the current design in `design/` diverges from it.
 ## 9. In-Repo KIWI Guest Images with Automated Headless Finalization
 
 - **`Architecture.md`:** Assumed pre-existing immutable `.qcow2` images on disk.
-- **Current design:** Build all 9 guest `.qcow2` images from one composable
+- **Current design:** Build all 11 guest `.qcow2` images from one composable
   KIWI description in-repo (`images/`) via `kiwi-ng system boxbuild`,
   followed by an automated two-pass headless QEMU finalization and booth-mode smoke test
   (see `design/decisions/guest-image-pipeline.md`).

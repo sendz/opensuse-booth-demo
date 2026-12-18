@@ -8,8 +8,9 @@ inside a single Podman Quadlet container (`booth.container`)
 - **Host packages:** `openssh-server`, `podman`, `seatd`, `seatd-systemd`,
   `firewalld`
 - **Host storage:** at least `100 GiB` free disk space for uncompressed sparse
-  `.qcow2` images under `/var/lib/booth/images/` (9 images at ~5–10 GiB each)
-  plus space in `/var/tmp` for overlays
+  `.qcow2` images under `/var/lib/booth/images/` (the 4 bundled kiosk images at
+  ~5–10 GiB each, or all 11 published flavors; `deploy/setup-host.sh` defaults
+  to the bundled kiosk lineup) plus space in `/var/tmp` for overlays
 - **Single container contents:** `sway`, `swaybg`, `MozillaFirefox`,
   `qemu-x86`, `qemu-hw-display-virtio-gpu`, `qemu-hw-display-virtio-gpu-pci`,
   `qemu-hw-display-virtio-vga`, `qemu-ui-gtk`, `qemu-ui-opengl`, `libseat1`,

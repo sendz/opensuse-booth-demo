@@ -9,10 +9,20 @@ ALL_FLAVORS=(
     tumbleweed-xfce
     leap-gnome
     leap-kde
+    leap-xfce
     slowroll-gnome
     slowroll-kde
     kalpa
     microos
+    leap-micro
+)
+
+# Matches the bundled kiosk config (config/distros.toml)
+DEFAULT_FLAVORS=(
+    tumbleweed-gnome
+    leap-kde
+    leap-xfce
+    leap-micro
 )
 
 REGISTRY_REPO="${BOOTH_REGISTRY_REPO:-ghcr.io/dcermak/opensuse-booth-demo}"
@@ -26,7 +36,7 @@ Usage: setup-host.sh [--skip-images | --images-only] [--flavor NAME]...
 Options:
   --skip-images    Configure host and pull container image only
   --images-only    Pull and decompress guest .qcow2 images only
-  --flavor NAME    Pull only the given flavor (repeatable; default: all 9)
+  --flavor NAME    Pull only the given flavor (repeatable; default: bundled kiosk lineup)
   -h, --help       Show this help
 EOF
     exit 2
@@ -61,7 +71,7 @@ if [[ $(id -u) -ne 0 ]]; then
 fi
 
 if (( ${#SELECTED_FLAVORS[@]} == 0 )); then
-    SELECTED_FLAVORS=("${ALL_FLAVORS[@]}")
+    SELECTED_FLAVORS=("${DEFAULT_FLAVORS[@]}")
 else
     for f in "${SELECTED_FLAVORS[@]}"; do
         valid=0

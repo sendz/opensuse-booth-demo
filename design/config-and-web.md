@@ -9,6 +9,9 @@ backend loads `/etc/booth/distros.toml` if present and otherwise falls back to
 `/usr/share/booth/config/distros.toml`. Relative asset paths resolve against the
 directory containing the loaded `distros.toml`.
 
+The bundled default kiosk lineup is openSUSE Tumbleweed GNOME, openSUSE Leap
+16.0 KDE Plasma and XFCE, and openSUSE Leap Micro 6.2 Server.
+
 One uniform schema: every `[[distro]]` entry contains one or more
 `[[distro.flavor]]` entries. Distributions with a single flavor (e.g. Kalpa)
 define one flavor and the UI omits the flavor selector.

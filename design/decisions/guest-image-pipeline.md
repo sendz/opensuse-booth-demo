@@ -1,20 +1,20 @@
 # Guest Image Pipeline Decisions
 
-Architectural decisions for building, finalizing, and verifying the 9 openSUSE
+Architectural decisions for building, finalizing, and verifying the 11 openSUSE
 booth VM images
 
 ## 1. Single Composable KIWI Description Built via `kiwi-ng system boxbuild`
 
 - **Alternatives considered:**
   - *Customize upstream pre-built images with Combustion/Ignition:* upstream
-    formats are inconsistent across the 9 flavors
+    formats are inconsistent across the 11 flavors
   - *Unattended Agama ISO installs in QEMU:* slower per flavor, harder to share
     build logic across mutable and transactional roots, and not compatible with
     KIWI tooling
 - **Decision:** One KIWI 11 description (`images/booth.kiwi`) using
-  `<profile>` + `<requires>` composition (4 base-OS profiles owning
-  `<type>` and repos + 5 UI/role profiles owning only packages = 9 concrete
-  flavors), built locally and in a 9-job GitHub Actions matrix via
+  `<profile>` + `<requires>` composition (5 base-OS profiles owning
+  `<type>` and repos + 6 UI/role profiles owning only packages = 11 concrete
+  flavors), built locally and in an 11-job GitHub Actions matrix via
   `kiwi-ng system boxbuild`.
 - **Why:**
   - Every baseline setting is defined once in `images/config.sh`,
@@ -23,9 +23,9 @@ booth VM images
     `$kiwi_profiles` because profiles pulled in via `<requires>` are not
     guaranteed to appear verbatim in `$kiwi_profiles`.
   - Fixed-size 20 GiB sparse disks with `<oem-resize>false</oem-resize>`
-    eliminate first-boot OEM repartitioning across all 9 flavors.
+    eliminate first-boot OEM repartitioning across all 11 flavors.
   - Running one GitHub Actions runner per flavor avoids runner disk exhaustion
-    and builds all 9 images in parallel
+    and builds all 11 images in parallel
 
 ## 2. Two-Pass Headless Finalization & Smoke Test Triggered by `virtio-serial`
 
@@ -33,7 +33,7 @@ booth VM images
   - *Self-deleting first-boot systemd unit:* fragile on transactional read-only
     roots (Kalpa, MicroOS) and breaks if SELinux autorelabel triggers an
     intermediate reboot.
-  - *Manual write-through boot per image:* unmaintainable across 9 flavors and
+  - *Manual write-through boot per image:* unmaintainable across 11 flavors and
     repeated rebuilds.
 - **Decision:** Gate `booth-finalize.service` on a udev rule matching a temporary
   virtio-serial port (`booth.finalize`). `booth-finalize` (`src/booth/finalize.py`)
@@ -96,13 +96,13 @@ booth VM images
   for CI artifact uploads and network transfer.
 - **Why:** `zlib`-compressed `qcow2` (`qemu-img -c`) decompresses on
   every boot read and slows time-to-desktop; booth hardware easily accommodates
-  ~50–80 GiB for 9 uncompressed sparse images.
+  ~60–100 GiB for all 11 uncompressed sparse images.
 
 ## 6. VM-Targeted Initrd & Boot Service Trimming
 
 - **Decision:**
   - Omit `kernel-firmware-all`, `plymouth`, and `plymouth-dracut` (and
-    `splash=silent`) across all 9 flavors (wherever possible, some flavors
+    `splash=silent`) across all 11 flavors (wherever possible, some flavors
     require certain packages), and ship `/etc/dracut.conf.d/99-booth.conf`
     omitting unused bare-metal, network-root, and storage-stack dracut modules
     while preserving Btrfs, QEMU virtio, SELinux, and MicroOS

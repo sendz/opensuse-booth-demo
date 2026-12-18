@@ -15,10 +15,12 @@ FLAVORS = [
     "tumbleweed-xfce",
     "leap-gnome",
     "leap-kde",
+    "leap-xfce",
     "slowroll-gnome",
     "slowroll-kde",
     "kalpa",
     "microos",
+    "leap-micro",
 ]
 
 
@@ -121,7 +123,7 @@ def main() -> int:
     group.add_argument(
         "--flavor", action="append", choices=FLAVORS, help="Flavor(s) to build"
     )
-    group.add_argument("--all", action="store_true", help="Build all 9 flavors")
+    group.add_argument("--all", action="store_true", help="Build all 11 flavors")
 
     parser.add_argument(
         "--output-dir", type=Path, default=Path("build/images"), help="Output directory"

@@ -129,7 +129,13 @@ def test_repo_distros_toml_resolves_relative_assets(tmp_path: Path) -> None:
 
     cfg = load_config(cfg_path)
     assert cfg.display.teaser_image == (cfg_dir / "teaser.png").resolve()
-    assert len(cfg.flavors_by_id) == 9
+    assert set(cfg.flavors_by_id) == {
+        "tumbleweed-gnome",
+        "leap-kde",
+        "leap-xfce",
+        "leap-micro",
+    }
+    assert cfg.flavor_display_name("leap-micro") == "Leap Micro 6.2"
 
 
 def test_resolve_default_config_prefers_override(tmp_path: Path) -> None:
