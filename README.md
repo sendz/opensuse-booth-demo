@@ -34,6 +34,18 @@ for you and you're set. By default it pulls the bundled kiosk lineup
 (Tumbleweed GNOME, Leap KDE Plasma, Leap XFCE, and Leap Micro Server), and the
 kiosk can be customized through `/etc/booth/distros.toml`.
 
+
+For a local desktop preview, run the one-command setup script from a Wayland
+session:
+
+```bash
+./setup-kiosk.sh
+```
+
+It prepares the local virtualenv, builds the container, ensures the four kiosk
+images are available under `build/images/`, and starts the nested two-output
+preview.
+
 ## Architecture
 
 ![architecture](./architecture.svg)
